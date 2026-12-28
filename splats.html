@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaussian Splat Experiments</title>
+  <style>
+    body { margin: 0 auto; max-width: 640px; padding: 24px 16px; background: #111; color: #ddd;
+           font: 15px/1.5 -apple-system, sans-serif; }
+    a { color: #8cf; }
+    small, footer { color: #999; }
+    footer { margin-top: 32px; font-size: 13px; }
+    li { margin: 2px 0; }
+    table { border-collapse: collapse; font-size: 14px; width: 100%; }
+    th, td { padding: 3px 8px; border-bottom: 1px solid #333; text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; white-space: normal; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <p><a href="./">← Atilim Cetin</a></p>
+  <h1>Gaussian Splat Experiments</h1>
+  <p>The models are trained with <a href="https://derthomy.github.io/SteadySplats/">SteadySplats</a>' training algorithm, which lowers the noise of stochastic sampling,
+    and most of them with <a href="https://niujinshuchong.github.io/mip-splatting/">Mip-Splatting</a>'s 3D filter (with
+    <a href="https://arxiv.org/abs/2504.12811">AAA-Gaussians</a>' area normalization), which keeps them free of aliasing
+    when zoomed out. Rendering is done by my own MSAA algorithm on top of <a href="https://arxiv.org/abs/2503.24366">StochasticSplats</a>: sorting-free stochastic
+    transparency, with temporal reuse while the camera moves and accumulation while it is still.</p>
+  <p style="color: #f55">Note: because of a problem in Safari's WebGPU, 4x MSAA (quality) runs very slowly in Safari.
+    Use the fast links there, or Chrome or Firefox for quality.</p>
+  <p><small>Each model opens in the WebGPU player: <i>fast</i> renders 1 sample per pixel, <i>quality</i> 4x MSAA.
+    Drag to orbit, wheel to zoom, left/right for the dataset cameras.</small></p>
+
+  <h2>Objects</h2>
+  <ul id="objects"></ul>
+
+  <h2>Scenes</h2>
+  <ul id="scenes"></ul>
+
+  <h2>Frame times</h2>
+  <p><small>Average frame time in milliseconds of the native Metal renderer (C++, not the web player) on a MacBook
+    with an Apple M5 Max, rendering 3200 px on the long side with the camera moving (temporal reuse), 300 frames.</small></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Gaussians</th><th>Resolution</th><th>Fast (1 spp)</th><th>Quality (4x MSAA)</th></tr></thead>
+    <tbody>
+      <tr><td>Cluster fly</td><td>0.98 M</td><td>2133 × 3200</td><td>2.9 ms (345 fps)</td><td>5.0 ms (200 fps)</td></tr>
+      <tr><td>Strawberry</td><td>0.58 M</td><td>2133 × 3200</td><td>2.7 ms (370 fps)</td><td>4.5 ms (222 fps)</td></tr>
+      <tr><td>Raspberry</td><td>0.56 M</td><td>2133 × 3200</td><td>3.6 ms (278 fps)</td><td>6.2 ms (161 fps)</td></tr>
+      <tr><td>Blackberry</td><td>0.64 M</td><td>2133 × 3200</td><td>2.0 ms (500 fps)</td><td>3.3 ms (303 fps)</td></tr>
+      <tr><td>Blueberry</td><td>0.41 M</td><td>2133 × 3200</td><td>2.0 ms (500 fps)</td><td>3.4 ms (294 fps)</td></tr>
+      <tr><td>Grape</td><td>0.35 M</td><td>2133 × 3200</td><td>2.2 ms (455 fps)</td><td>3.6 ms (278 fps)</td></tr>
+      <tr><td>Common daisy (from photos)</td><td>0.88 M</td><td>2133 × 3200</td><td>3.6 ms (278 fps)</td><td>6.4 ms (156 fps)</td></tr>
+      <tr><td>Common daisy (distilled)</td><td>1.90 M</td><td>3200 × 2400</td><td>7.1 ms (141 fps)</td><td>12.1 ms (83 fps)</td></tr>
+      <tr><td>Bicycle</td><td>5.88 M</td><td>3200 × 2126</td><td>5.3 ms (189 fps)</td><td>10.0 ms (100 fps)</td></tr>
+      <tr><td>Garden</td><td>4.92 M</td><td>3200 × 2073</td><td>4.8 ms (208 fps)</td><td>8.6 ms (116 fps)</td></tr>
+      <tr><td>Stump</td><td>5.24 M</td><td>3200 × 2121</td><td>6.3 ms (159 fps)</td><td>11.2 ms (89 fps)</td></tr>
+      <tr><td>Room</td><td>1.35 M</td><td>3200 × 2132</td><td>4.3 ms (233 fps)</td><td>7.6 ms (132 fps)</td></tr>
+      <tr><td>Counter</td><td>1.08 M</td><td>3200 × 2133</td><td>5.2 ms (192 fps)</td><td>9.1 ms (110 fps)</td></tr>
+      <tr><td>Kitchen</td><td>1.56 M</td><td>3200 × 2135</td><td>4.9 ms (204 fps)</td><td>8.8 ms (114 fps)</td></tr>
+      <tr><td>Bonsai</td><td>1.07 M</td><td>3200 × 2133</td><td>3.9 ms (256 fps)</td><td>6.8 ms (147 fps)</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>
+    <p>© 2026 Atilim Cetin. The player and the trained models are my own work, except as noted below.</p>
+    <p>Cluster fly, strawberry, raspberry, blackberry, blueberry, grape and common daisy: trained from photos and
+      Gaussian splats by <a href="https://danybittel.ch/">Dany Bittel</a>, licensed under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: retrained or distilled into
+      low-variance Gaussian splats, and compressed into WebP images.</p>
+    <p>Bicycle, garden, stump, room, counter, kitchen and bonsai: trained from the
+      <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360 dataset</a> (Barron et al., CVPR 2022).</p>
+    <p>Blue noise: NVIDIA's spatiotemporal blue noise masks, under
+      <a href="assets/stbn/License.txt">NVIDIA's license</a>.</p>
+  </footer>
+
+  <script>
+    const add = (list, name, model) => {
+      const base = `web/?model=../models/${model}&fullres=1&msaa=`;
+      document.getElementById(list).insertAdjacentHTML("beforeend",
+        `<li>${name}: <a href="${base}1">fast</a> · <a href="${base}4">quality</a></li>`);
+    };
+    [["Cluster fly", "fly_mip"], ["Strawberry", "strawberry"], ["Raspberry", "raspberry"],
+     ["Blackberry", "blackberry"], ["Blueberry", "blueberry"], ["Grape", "grape"],
+     ["Common daisy (from photos)", "daisy"], ["Common daisy (distilled from the splat)", "daisy_distilled"]]
+      .forEach(([n, m]) => add("objects", n, m));
+    [["Bicycle", "bicycle"], ["Garden", "garden"], ["Stump", "stump"], ["Room", "room"],
+     ["Counter", "counter"], ["Kitchen", "kitchen"], ["Bonsai", "bonsai"]]
+      .forEach(([n, m]) => add("scenes", n, m));
+  </script>
+</body>
+</html>
